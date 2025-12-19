@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ujian DPK</title>
+</head>
+<body>
+
+<script>
+let pembeli = parseInt(prompt("jumlah Pembeli"));
+let pembelinya = [];
+let harga = 5000;
+let pendapatan = 0;
+let pembeliDiskonBesar = 0;
+let pembeliDiskonKecil = 0;
+
+for (let pembeliKe = 1; pembeliKe <= pembeli; pembeliKe++) {
+    console.log(`pembeli ${pembeliKe}`);
+
+    let jumlahBuku = parseInt(prompt(`pembeli ke ${pembeliKe}: berapa eksemplar :`));
+    let totalHarga = jumlahBuku * harga;
+    let totalDiskon = 0;
+
+    let jenisDiskon = "Tidak Ada Diskon";
+
+    if (jumlahBuku > 100 && jumlahBuku < 200) {
+        let diskon105 = 100 * harga * 0.05;
+        let hasil105 = 100 * harga - diskon105;
+        let sisaBuku15 = (jumlahBuku - 100) * harga * 0.15;
+        let hasilSisa15 = (jumlahBuku - 100) * harga - sisaBuku15;
+
+        totalDiskon = hasil105 + hasilSisa15;
+        pembeliDiskonKecil++;
+        jenisDiskon = "Diskon Kecil";
+    } 
+    else if (jumlahBuku > 200) {
+        let diskon107 = 100 * harga * 0.07;
+        let hasil107 = 100 * harga - diskon107;
+        let diskon217 = 100 * harga * 0.17;
+        let hasil217 = 100 * harga - diskon217;
+        let sisaBuku27 = (jumlahBuku - 200) * harga * 0.27;
+        let hasilSisa27 = (jumlahBuku - 200) * harga - sisaBuku27;
+
+        totalDiskon = hasil107 + hasil217 + hasilSisa27;
+        pembeliDiskonBesar++;
+        jenisDiskon = "Diskon Besar";
+    }
+
+    let totalBayar = totalHarga - totalDiskon;
+    pendapatan += totalBayar; 
+
+    let dataPembeli = {
+        pembeli_yang_ke: pembeliKe,
+        jumlahBuku: jumlahBuku,
+        jenisDiskon: jenisDiskon, 
+        totalSetelahDiskon: totalDiskon
+    };
+
+    pembelinya.push(dataPembeli);
+
+    console.log(`Total Harga  : ${totalHarga}`);
+    console.log(`Total Diskon : ${totalDiskon}`);
+    console.log(`Total Bayar  : ${totalBayar}`);
+}
+
+console.log('=== TABEL TRANSAKSI ===');
+console.table	(pembelinya);
+
+console.log("=== REKAPAN ===");
+console.log(`Total Pendapatan  : Rp ${pendapatan}`);
+console.log(`Rata-rata Pembeli : Rp ${pendapatan / pembeli}`);
+console.log(`Pembeli Diskon Besar : ${pembeliDiskonBesar}`);
+console.log(`Pembeli Diskon Kecil : ${pembeliDiskonKecil}`);
+</script>
+
+</body>
+</html>
